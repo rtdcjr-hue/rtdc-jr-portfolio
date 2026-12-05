@@ -16,7 +16,7 @@ export function Services() {
       eyebrow="Services"
       title="Freelance services for students, businesses and organizations."
       description="Capstone support, custom systems and digital solutions, built with the same practices I use on production systems."
-      className="border-y border-line bg-bg-elevated"
+      className="border-y border-line bg-bg-elevated/70"
     >
       {/* freelance availability banner */}
       <Reveal className="mb-10">

@@ -10,7 +10,7 @@ export function Skills() {
       eyebrow="Technical Skills"
       title="Stacks I used."
       description="From relational database design to REST APIs, responsive interfaces and AI-assisted retrieval."
-      className="border-y border-line bg-bg-elevated"
+      className="border-y border-line bg-bg-elevated/70"
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, i) => {

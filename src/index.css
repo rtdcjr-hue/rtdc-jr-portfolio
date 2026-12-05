@@ -111,6 +111,10 @@
   }
 }
 
+@keyframes pulse-wire {
+  from { stroke-dashoffset: 45; }
+  to { stroke-dashoffset: -1100; }
+}
 @keyframes scan {
   0%, 100% { top: 8%; }
   50% { top: 92%; }

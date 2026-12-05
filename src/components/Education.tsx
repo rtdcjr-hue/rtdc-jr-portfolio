@@ -9,7 +9,7 @@ export function Education() {
       id="education"
       eyebrow="Education & Certifications"
       title="My Educations."
-      className="border-y border-line bg-bg-elevated"
+      className="border-y border-line bg-bg-elevated/70"
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6">

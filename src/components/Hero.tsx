@@ -38,7 +38,6 @@ export function Hero() {
   const cardRotateX = useTransform(scrollYProgress, [0, 1], [0, 22])
   const cardRotateZ = useTransform(scrollYProgress, [0, 1], [0, -3])
   const cardScale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
-  const gridY = useTransform(scrollYProgress, [0, 1], [0, 140])
   const tilt = useTilt(8)
 
   return (
@@ -48,12 +47,7 @@ export function Hero() {
       aria-label="Introduction"
       className="relative overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pb-24"
     >
-      {/* background: fine grid (parallax) + soft glows */}
-      <m.div
-        aria-hidden="true"
-        style={still ? undefined : { y: gridY }}
-        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]"
-      />
+      {/* soft glows over the page-wide circuit background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full blur-3xl"
