@@ -1,0 +1,15 @@
+No.	Module	Main features
+1	Dashboard	Library statistics, collection overview, circulation summaries, system activity
+2	Catalog Management	Create, edit, view, and maintain bibliographic records
+3	Collection Management	Manage books, journals, periodicals, references, and other library materials
+4	Acquisition Management	Manage acquisition requests, proposed purchases, and new library materials
+5	Classification and Indexing	Organize materials using classification, subjects, keywords, and bibliographic information
+6	Circulation Management	Borrowing, returning, renewal, due dates, and loan transactions
+7	Member Management	Manage library users, borrower information, and membership records
+8	OPAC (Online Public Access Catalog)	Public online catalog for searching and discovering library materials
+9	Inventory Management	Monitor library holdings, copies, and material availability
+10	Reports and Analytics	Generate library reports and monitor usage and transactions
+11	Digital Resources	Provide access to electronic publications and online learning resources
+12	User and Access Management	Manage system accounts, roles, and permissions
+13	Branch Library Management	Support library operations across PhilRice stations
+14	System Settings	Configure system preferences and library-specific settings
