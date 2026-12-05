@@ -76,7 +76,7 @@ function InquireDialog({ topic, onClose }: { topic: string; onClose: () => void 
       ref={dialogRef}
       aria-labelledby="inquire-dialog-title"
       aria-describedby="inquire-dialog-help"
-      className="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-0 text-left text-fg shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-0 text-left text-fg shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
       onCancel={(e) => {
         e.preventDefault()
         onClose()
@@ -113,7 +113,7 @@ function InquireDialog({ topic, onClose }: { topic: string; onClose: () => void 
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={10}
-          className="mt-1.5 w-full resize-y rounded-xl border border-line bg-bg-elevated p-3 text-sm leading-relaxed text-fg"
+          className="mt-1.5 w-full resize-y rounded-xl border border-line bg-bg-elevated p-3 text-base leading-relaxed text-fg sm:text-sm"
         />
         <button type="button" onClick={() => copy('message', message)} className="btn-primary mt-2 w-full cursor-pointer justify-center">
           {copied === 'message' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}

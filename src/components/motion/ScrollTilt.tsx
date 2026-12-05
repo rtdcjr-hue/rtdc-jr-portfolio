@@ -1,5 +1,6 @@
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
+import { useMediaQuery } from '../useMediaQuery'
 
 interface ScrollTiltProps {
   children: ReactNode
@@ -15,11 +16,12 @@ interface ScrollTiltProps {
 export function ScrollTilt({ children, className = '', tilt = 16 }: ScrollTiltProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.6'] })
-  const rotateX = useTransform(scrollYProgress, [0, 1], [tilt, 0])
-  const y = useTransform(scrollYProgress, [0, 1], [70, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
-  const opacity = useTransform(scrollYProgress, [0, 0.6, 1], [0, 0.85, 1])
+  const phone = useMediaQuery('(max-width: 767px)')
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', phone ? 'start 0.85' : 'start 0.6'] })
+  const rotateX = useTransform(scrollYProgress, [0, 1], [phone ? 0 : tilt, 0])
+  const y = useTransform(scrollYProgress, [0, 1], [phone ? 24 : 70, 0])
+  const scale = useTransform(scrollYProgress, [0, 1], [phone ? 1 : 0.92, 1])
+  const opacity = useTransform(scrollYProgress, [0, 0.6, 1], [phone ? 0.6 : 0, phone ? 1 : 0.85, 1])
 
   return (
     <div ref={ref} className={className} style={{ perspective: 1400 }}>

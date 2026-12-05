@@ -8,7 +8,7 @@ export function Skills() {
     <Section
       id="skills"
       eyebrow="Technical Skills"
-      title="Tools I use to ship complete systems."
+      title="Stacks I used."
       description="From relational database design to REST APIs, responsive interfaces and AI-assisted retrieval."
       className="border-y border-line bg-bg-elevated"
     >
@@ -16,8 +16,8 @@ export function Skills() {
         {skillGroups.map((group, i) => {
           const Icon = group.icon
           return (
-            <ScrollTilt key={group.title} tilt={12} className={i === 3 ? 'lg:col-span-2' : ''}>
-              <article className="card group h-full p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_40px_-24px_rgba(26,98,214,0.35)]">
+            <ScrollTilt key={group.title} tilt={12} className={i === 3 ? 'lg:col-span-2' : i === 4 ? 'md:col-span-2 lg:col-span-1' : ''}>
+              <article className="card group h-full p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_40px_-24px_rgba(26,98,214,0.35)]">
                 <div className="mb-4 flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <Icon size={18} aria-hidden="true" />

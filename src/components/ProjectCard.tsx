@@ -32,7 +32,7 @@ export function ProjectCard({ project, onOpen, featured = false }: ProjectCardPr
 
       <div
         className={`relative shrink-0 overflow-hidden border-line bg-surface-2 ${
-          featured ? 'aspect-[16/10] border-b md:aspect-auto md:w-[55%] md:border-r md:border-b-0' : 'aspect-[16/10] border-b'
+          featured ? 'aspect-[2/1] border-b md:aspect-auto md:w-[55%] md:border-r md:border-b-0' : 'aspect-[2/1] border-b md:aspect-[16/10]'
         }`}
       >
         <ProjectImage project={project} className="transition-transform duration-700 ease-out group-hover:scale-[1.04]" large={featured} />
@@ -44,13 +44,13 @@ export function ProjectCard({ project, onOpen, featured = false }: ProjectCardPr
         )}
       </div>
 
-      <div className={`relative z-20 flex flex-1 flex-col ${featured ? 'p-7 sm:p-8' : 'p-6'}`}>
-        <p className="mb-2 font-mono text-[11px] font-medium tracking-wider text-accent uppercase">{project.category}</p>
-        <h3 className={`font-semibold tracking-tight text-fg ${featured ? 'text-2xl' : 'text-lg'}`}>{project.title}</h3>
-        {project.subtitle && <p className="mt-0.5 text-sm text-subtle">{project.subtitle}</p>}
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+      <div className={`relative z-20 flex flex-1 flex-col ${featured ? 'p-4 sm:p-8' : 'p-4 sm:p-6'}`}>
+        <p className="mb-1 font-mono text-[10px] md:mb-2 md:text-[11px] font-medium tracking-wider text-accent uppercase">{project.category}</p>
+        <h3 className={`font-semibold tracking-tight text-fg ${featured ? 'text-lg md:text-2xl' : 'text-base md:text-lg'}`}>{project.title}</h3>
+        {project.subtitle && <p className="mt-0.5 text-xs text-subtle md:text-sm">{project.subtitle}</p>}
+        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted md:mt-3 md:line-clamp-3 md:text-sm">{project.summary}</p>
 
-        <div className="mt-auto pt-6">
+        <div className="mt-auto pt-3 md:pt-6">
           <button
             type="button"
             onClick={() => onOpen(project)}

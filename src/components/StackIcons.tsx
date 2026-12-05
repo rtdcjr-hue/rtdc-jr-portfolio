@@ -1,4 +1,5 @@
 import { m } from 'framer-motion'
+import type { CSSProperties } from 'react'
 import type { SimpleIcon } from 'simple-icons'
 
 /** Row of brand icons with a staggered entrance and a lift on hover. */
@@ -7,8 +8,8 @@ export function StackIcons({ icons, delay = 0.6 }: { icons: SimpleIcon[]; delay?
     <div className="card mt-4 px-4 py-3">
       <p className="mb-2.5 font-mono text-[10px] font-medium tracking-widest text-subtle uppercase">Tech stack</p>
       <m.ul
-        className="grid gap-1.5"
-        style={{ gridTemplateColumns: `repeat(${icons.length}, minmax(0, 1fr))` }}
+        className="grid grid-cols-5 gap-1.5 sm:grid-cols-[repeat(var(--count),minmax(0,1fr))]"
+        style={{ '--count': icons.length } as CSSProperties}
         aria-label="Core technologies"
         initial="hidden"
         animate="show"
@@ -22,7 +23,7 @@ export function StackIcons({ icons, delay = 0.6 }: { icons: SimpleIcon[]; delay?
           >
             <span
               title={icon.title}
-              className="flex aspect-square w-full items-center justify-center rounded-lg border border-line bg-surface-2 transition-all duration-200 group-hover:-translate-y-1 group-hover:border-line-strong group-hover:shadow-card dark:bg-white/90"
+              className="flex h-10 w-full sm:aspect-square sm:h-auto items-center justify-center rounded-lg border border-line bg-surface-2 transition-all duration-200 group-hover:-translate-y-1 group-hover:border-line-strong group-hover:shadow-card dark:bg-white/90"
             >
               <svg role="img" viewBox="0 0 24 24" width={16} height={16} fill={`#${icon.hex}`} aria-label={icon.title}>
                 <path d={icon.path} />

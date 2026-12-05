@@ -8,14 +8,15 @@ export function Education() {
     <Section
       id="education"
       eyebrow="Education & Certifications"
-      title="Grounded in data science and IT."
+      title="My Educations."
       className="border-y border-line bg-bg-elevated"
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6">
           {education.map((e, i) => (
             <Reveal key={e.degree} delay={i * 0.05}>
-              <article className="card p-6 sm:p-7">
+              {/* phones: logo sits beside the school name, with everything else below */}
+              <article className="card p-5 max-md:grid max-md:grid-cols-[auto_minmax(0,1fr)] max-md:gap-x-3 sm:p-7 max-md:[&>*]:col-span-2">
                 {e.logo ? (
                   <img
                     src={e.logo}
@@ -23,16 +24,18 @@ export function Education() {
                     width={56}
                     height={56}
                     loading="lazy"
-                    className="mb-5 h-14 w-14 rounded-full border border-line bg-white object-contain p-1 shadow-card"
+                    className="mb-4 h-12 w-12 rounded-full border border-line bg-white object-contain p-1 shadow-card max-md:col-span-1! max-md:row-start-1 md:mb-5 md:h-14 md:w-14"
                   />
                 ) : (
-                  <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-accent-soft text-accent">
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-line bg-accent-soft text-accent max-md:col-span-1! max-md:row-start-1 md:mb-5 md:h-10 md:w-10">
                     <GraduationCap size={20} aria-hidden="true" />
                   </span>
                 )}
                 <h3 className="text-lg font-semibold text-fg">{e.degree}</h3>
                 {e.specialization && <p className="mt-1 text-sm text-muted">{e.specialization}</p>}
-                <p className="mt-1 text-sm text-subtle">{e.institution}</p>
+                <p className="mt-1 text-sm text-subtle max-md:col-span-1! max-md:col-start-2 max-md:row-start-1 max-md:mt-0 max-md:mb-4 max-md:self-center max-md:font-medium max-md:text-fg">
+                  {e.institution}
+                </p>
                 {e.period && <p className="mt-1 font-mono text-xs text-subtle">{e.period}</p>}
                 {e.details && e.details.length > 0 && (
                   <ul className="mt-3 space-y-1 text-sm text-muted">
@@ -41,7 +44,7 @@ export function Education() {
                     ))}
                   </ul>
                 )}
-                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                <p className="mt-5 inline-flex justify-self-start items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                   {e.status}
                 </p>

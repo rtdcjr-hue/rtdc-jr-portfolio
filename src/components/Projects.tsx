@@ -10,9 +10,13 @@ import { Section } from './Section'
 
 type Filter = 'all' | 'for-sale' | ProjectCategoryGroup
 
+/** Grid cards shown on phones before "Show more". */
+const PHONE_LIMIT = 4
+
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null)
   const [filter, setFilter] = useState<Filter>('all')
+  const [expanded, setExpanded] = useState(false)
   const close = useCallback(() => setSelected(null), [])
 
   const tabs = useMemo(
@@ -36,11 +40,11 @@ export function Projects() {
     <Section
       id="projects"
       eyebrow="Projects"
-      title="Systems built for real organizational use."
+      title="My projects."
       description="Information systems, data platforms, AI-assisted applications and earlier academic work."
     >
       <Reveal>
-        <div role="tablist" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Filter projects by category" className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0">
           {tabs.map((t) => {
             const active = filter === t.id
             return (
@@ -50,8 +54,11 @@ export function Projects() {
                 role="tab"
                 aria-selected={active}
                 aria-controls="project-grid"
-                onClick={() => setFilter(t.id)}
-                className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                onClick={() => {
+                  setFilter(t.id)
+                  setExpanded(false)
+                }}
+                className={`shrink-0 rounded-full border px-4 py-2 pointer-coarse:min-h-11 text-sm font-medium transition-all duration-300 ${
                   active
                     ? 'border-accent bg-accent text-white shadow-[0_8px_20px_-10px_var(--accent)]'
                     : 'border-line bg-surface text-muted hover:-translate-y-0.5 hover:border-line-strong hover:text-fg'
@@ -74,20 +81,25 @@ export function Projects() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="space-y-6"
+            className="space-y-5 sm:space-y-6"
           >
             {featured.map((p) => (
               <ScrollTilt key={p.id} tilt={12}>
                 <ProjectCard project={p} onOpen={setSelected} featured />
               </ScrollTilt>
             ))}
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {grid.map((p) => (
-                <ScrollTilt key={p.id}>
+            <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {grid.map((p, i) => (
+                <ScrollTilt key={p.id} className={!expanded && i >= PHONE_LIMIT ? 'max-md:hidden' : ''}>
                   <ProjectCard project={p} onOpen={setSelected} />
                 </ScrollTilt>
               ))}
             </div>
+            {!expanded && grid.length > PHONE_LIMIT && (
+              <button type="button" onClick={() => setExpanded(true)} className="btn-secondary w-full md:hidden">
+                Show {grid.length - PHONE_LIMIT} more
+              </button>
+            )}
           </m.div>
         </AnimatePresence>
       </div>

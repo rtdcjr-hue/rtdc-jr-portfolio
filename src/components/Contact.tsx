@@ -38,8 +38,8 @@ export function Contact() {
               className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-line-strong"
             />
             <div className="min-w-0">
-              <p className="truncate font-semibold text-fg">{profile.name}</p>
-              <p className="truncate text-sm text-muted">
+              <p className="font-semibold text-fg">{profile.name}</p>
+              <p className="text-sm text-muted">
                 {profile.position} · {profile.organizationShort}
               </p>
             </div>
@@ -62,7 +62,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={() => copy(c.label, c.copyText)}
-                    className="btn-secondary px-3 py-1.5 text-xs"
+                    className="btn-secondary px-3 py-1.5 text-xs pointer-coarse:px-4"
                     aria-label={`Copy ${c.label}`}
                   >
                     {done ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}

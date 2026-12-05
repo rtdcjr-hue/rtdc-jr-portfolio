@@ -7,7 +7,7 @@ const focusIcons = [Building2, Database, Sparkles, Workflow]
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About" title="Software for organizations that run on data.">
+    <Section id="about" eyebrow="About" title="About myself.">
       <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-[17px]">
           {profile.about.map((p, i) => (

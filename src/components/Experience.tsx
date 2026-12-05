@@ -16,20 +16,20 @@ export function Experience() {
     <Section
       id="experience"
       eyebrow="Professional Experience"
-      title="Building systems and teaching programming."
+      title="My work experience."
       description="Software development at DA-PhilRice, alongside teaching programming at NEUST."
     >
       <ol ref={ref} className="relative max-w-3xl">
-        <span aria-hidden="true" className="absolute top-3 bottom-3 left-[25.5px] w-px bg-line-strong" />
+        <span aria-hidden="true" className="absolute top-3 bottom-3 left-[19.5px] w-px sm:left-[25.5px] bg-line-strong" />
         <m.span
           aria-hidden="true"
-          className="absolute top-3 bottom-3 left-[25px] w-[2px] origin-top rounded-full bg-linear-to-b from-accent to-sky-400"
+          className="absolute top-3 bottom-3 left-[19px] w-[2px] sm:left-[25px] origin-top rounded-full bg-linear-to-b from-accent to-sky-400"
           style={reduce ? undefined : { scaleY }}
         />
         {experience.map((item, i) => (
-          <Reveal as="li" key={`${item.role}-${i}`} delay={i * 0.08} className="relative pb-12 pl-[4.75rem] last:pb-0">
+          <Reveal as="li" key={`${item.role}-${i}`} delay={i * 0.08} className="relative pb-10 pl-14 last:pb-0 sm:pb-12 sm:pl-[4.75rem]">
             <span
-              className={`absolute -top-2.5 left-0 z-10 flex h-[52px] w-[52px] items-center justify-center overflow-hidden rounded-full border-2 shadow-card ${
+              className={`absolute -top-2.5 left-0 z-10 flex h-10 w-10 sm:h-[52px] sm:w-[52px] items-center justify-center overflow-hidden rounded-full border-2 shadow-card ${
                 item.logo ? 'bg-white' : 'bg-surface'
               } ${item.current ? 'border-accent ring-4 ring-accent/15' : 'border-line-strong'}`}
             >

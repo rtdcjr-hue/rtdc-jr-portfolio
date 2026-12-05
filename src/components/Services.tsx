@@ -56,14 +56,15 @@ export function Services() {
           return (
             <ScrollTilt key={s.title} tilt={12}>
               <article className="card group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_18px_40px_-24px_rgba(26,98,214,0.35)]">
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                {/* phones: icon, title and number on one row; larger screens: title on its own row */}
+                <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 md:grid-cols-[1fr_auto] md:gap-y-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line md:justify-self-start bg-accent-soft text-accent transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                     <Icon size={20} aria-hidden="true" />
                   </span>
+                  <h3 className="text-base font-semibold tracking-tight text-fg md:order-last md:col-span-2 md:text-lg">{s.title}</h3>
                   <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 className="text-lg font-semibold tracking-tight text-fg">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted md:mt-2">{s.description}</p>
                 <m.ul
                   className="mt-5 space-y-2.5"
                   initial="hidden"
@@ -85,7 +86,7 @@ export function Services() {
                 <div className="mt-auto pt-6">
                   <InquireButton
                     topic={s.title}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium pointer-coarse:min-h-11 text-fg transition-colors hover:text-accent"
                   >
                     <MessageSquare size={15} aria-hidden="true" />
                     Inquire
@@ -101,7 +102,7 @@ export function Services() {
       {/* ready-made systems, driven by ownership: 'for-sale' in data/projects.ts */}
       {forSale.length > 0 && (
         <Reveal className="mt-10">
-          <div className="card p-6 sm:p-7">
+          <div className="card p-4 sm:p-7">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-semibold text-fg">
@@ -115,17 +116,17 @@ export function Services() {
               {forSale.map((p) => {
                 const Icon = p.icon
                 return (
-                  <li key={p.id} className="flex items-center gap-4 rounded-xl border border-line bg-bg-elevated p-4">
+                  <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-bg-elevated p-4 min-[480px]:flex-nowrap sm:flex-wrap lg:flex-nowrap">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                       <Icon size={18} aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-fg">{p.title}</p>
-                      {p.technologies.length > 0 && <p className="truncate font-mono text-xs text-subtle">{p.technologies.join(' · ')}</p>}
+                      <p className="text-sm font-semibold text-fg">{p.title}</p>
+                      {p.technologies.length > 0 && <p className="mt-0.5 line-clamp-2 font-mono text-xs text-subtle">{p.technologies.join(' · ')}</p>}
                     </div>
                     <InquireButton
                       topic={p.title}
-                      className="shrink-0 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+                      className="w-full shrink-0 rounded-lg bg-emerald-600 px-3 py-2 pointer-coarse:min-h-11 min-[480px]:w-auto sm:w-full lg:w-auto text-xs font-medium text-white transition-colors hover:bg-emerald-700"
                     >
                       Inquire<span className="sr-only"> about {p.title}</span>
                     </InquireButton>

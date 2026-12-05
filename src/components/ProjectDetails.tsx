@@ -68,7 +68,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-dialog-title"
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl"
+            className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl"
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -78,7 +78,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface/90 text-muted backdrop-blur transition-colors hover:text-fg"
+              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 items-center justify-center rounded-lg border border-line bg-surface/90 text-muted backdrop-blur transition-colors hover:text-fg"
               aria-label="Close project details"
             >
               <X size={18} aria-hidden="true" />
@@ -89,7 +89,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 <ProjectImage project={project} large />
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-8">
                 <p className="mb-2 font-mono text-[11px] font-medium tracking-wider text-accent uppercase">
                   {project.category}
                 </p>
